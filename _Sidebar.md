@@ -1,7 +1,7 @@
 # Liar's Dice
+## Basic Rules
 
 ***
-## Basic Rules
 
 ## Zero Intelligence 
 
