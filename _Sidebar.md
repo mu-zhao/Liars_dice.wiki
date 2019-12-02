@@ -1,14 +1,17 @@
 # Liar's Dice
-## Basic Rules
+
+## [Basic Rules]
 
 ***
 
-## Zero Intelligence 
+## AIs
 
-## Epsilon Intelligence
+### Zero Intelligence 
 
-## Naive Intelligence
+### Epsilon Intelligence
 
-## High Intelligence
+### Naive Intelligence
 
-## Brilliant Intelligence
+### High Intelligence
+
+### Brilliant Intelligence
