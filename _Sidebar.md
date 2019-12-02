@@ -1,6 +1,6 @@
 # Liar's Dice
 
-## [Basic Rules]
+## [Basic Rules](https://github.com/mu-zhao/Liars_dice/wiki)
 
 ***
 
