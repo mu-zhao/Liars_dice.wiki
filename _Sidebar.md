@@ -1,6 +1,7 @@
-# AIs
+# Liar's Dice
 
 ***
+## Basic Rules
 
 ## Zero Intelligence 
 
