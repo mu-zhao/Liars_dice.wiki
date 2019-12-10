@@ -1,6 +1,4 @@
 # Liar's Dice
-
-
 ***
 
 ## Rules
