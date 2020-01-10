@@ -19,7 +19,7 @@ and z_score = (16+0.5-16)/s2, here 0.5 is the error adjustment.
 Now suppose the previous bet does not exceed the call level, then we need to raise the bet, for which we have to calculate the payoff of each legit bet. So what is the model that characterizes the payoff? Well, we need to parameters, say, for a legit bet [17,3], we need to know the probability of this bet being bad, say p, and next player call liar, say $q$. Then the possibility of losing a die would be $pq$, and the expected payoff would be defined as  $-pq$, the gain of dice.
 
 ### calculate $p$:
-$p$ is fairly easy to calculate, we can just use the z-score. We find the z-score of the bet, say [17,3], then p is the cdf of normal distribution.
+$p$ is fairly easy to calculate, we can just use the z-score. We find the z-score of the bet, say [17,3], then p is the cdf of normal distribution. We can get a more accurate result by using the binomial distribution.
 
 ### calculate $q$:
 To calculate $q$, we would have to understand the behavior of the next player. Here we need to make the assumption (or "hold the belief " -- in game theory jargon) that the next player will call if the bet exceeds a certain level. 
