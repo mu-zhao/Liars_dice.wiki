@@ -31,8 +31,6 @@ $$ \mathbb{P}_Y(Y\geq r-x)<\lambda.$$
 Let $y_0 :=\min \\{ y|\mathbb{P}_Y(Y\geq y)<\lambda \\} $, the above inequality is equivalent to 
 $$ r-x \geq y_0.$$
 So we conclude that **player B will call liar iff**  $$ x\leq r- y_0.$$ 
-Now that we know the number of $d$ rolled by player B follows the binomial distribution, we have the formula for $q$:
-$$ q=\mathbb{P}_X(X\leq r-y_0) $$
 
 #### **Remark:** $y_0$ can be computed since $Y$ is discrete. In the case where Y has continuous density function, 
 $y_0=F_Y^{-1}(1-\lambda)$
@@ -46,6 +44,14 @@ $$\omega([r,d])=-\sum_{x\leq r-y_0}\mathbb{P}_X(X=x)\mathbb{P}_Z(Z<r-s-x)$$
 or
 $$\omega([r,d]) =-\mathbb{E}\_X I\_{\\{X\leq r-y_0\\}} F\_Z(r-s-1-X)$$
 where $I$ is the indicator variable.
+
+_Proof: It's straight forward and we only explain the first equation. Player A will lose a dice, only when_
+* Player B call liar, i.e, $x\leq r-y_0$
+* Bet $[r,d]$ is bad, that is, $s+x+Z < r$
+
+In this case, the expected payoff is $\mathbb{P}_Z(s+x+Z<r)$, and the total expectation is the weighted sum.
+
+
 
 ## some theoretical thoughts on $\lambda$ : 
 The general calculation is feasible yet tedious due to its finite nature. We'll instead use the standard **univariate**  normal distribution. 
