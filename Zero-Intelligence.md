@@ -16,13 +16,13 @@ my_expectation=[0,1,4,0,0,0]+[6,12,12,12,12,12]=[6,13,16,12,12,12]
 and z_score = (16+0.5-16)/s2, here 0.5 is the error adjustment.
 
 ## Calculate "Payoff":
-Now suppose the previous bet does not exceed the call level, then we need to raise the bet, for which we have to calculate the payoff of each legit bet. So what is the model that characterizes the payoff? Well, we need to parameters, say, for a legit bet [17,3], we need to know the probability of this bet being bad, say p, and next player B call liar, say $q$. Then the possibility of losing a die would be $pq$, and the expected payoff would be defined as  $-pq$, the gain of dice.
+Now suppose the previous bet does not exceed the call level, then we need to raise the bet, for which we have to calculate the payoff of each legit bet. So what is the model that describes the payoff? First, we need to know $P$, the probability of a bet to be **BAD**  and we need a model to describe the behavior of next player.
 
 ### calculate $p$:
-$p$ is fairly easy to calculate, we can just use the z-score. We find the z-score of the bet, say [17,3], then p is the cdf of normal distribution. We can get a more accurate result by using the binomial distribution.
+$p$ is fairly easy to calculate, we can just use the z-score. We find the z-score of the bet, say [17,3], then p is the cdf of normal distribution. We can get a more accurate result by using the binomial distribution. In general, suppose we have the bet $[r,d]$ while our rollout is $[s,d]$(here it means the part that matters). Then $$ p=\mathbb{P}_X(X+s<r)$$ or equivalently, $$p=\mathbb{P}_X(X<r-s)=F_X(r -s-1)$$
 
-### calculate $q$:
-To calculate $q$, we would have to understand the behavior of the next player B. Here we need to make the assumption (or "hold the belief " -- in game theory jargon) that the next player B will call if the bet exceeds a certain level $\lambda$. 
+### Parsimonious model of the next player's behavior:
+To understand the behavior of the next player B, we need to make assumptions of B. Here we'll make a simple assumption (or "hold the belief " -- in game theory jargon) that the next player B will call if the bet exceeds a certain level $\lambda$. 
 
 Now suppose that player A's bet is $[r,d]$, what is the probability of player B call liar based on our(A's) belief? Well, let us suppose the next player's(B's) rollout is $[x,d]$(here we only care about the part concern denomination $d$), will player B call liar? It all depends on whether the bet $[r,d]$ exceeding level $\lambda$ from B's viewpoint. That is, suppose the total number of dice owned by the rest players(except B) is $n$. Then the number of $d$ is a random variable $Y$, which follows the binomial distribution(we can use the normal distribution to approximate it). player B would call liar if the probability of bet $[r,d]$ being good is less than level $\lambda$. That is,
 $$ \mathbb{P}_Y(x+Y\geq r)<\lambda.$$
@@ -37,4 +37,17 @@ $$ q=\mathbb{P}_X(X\leq r-y_0) $$
 #### **Remark:** $y_0$ can be computed since $Y$ is discrete. In the case where Y has continuous density function, 
 $y_0=F_Y^{-1}(1-\lambda)$
 
-### some theoretical thoughts on $\lambda$ : 
+### Payoff:
+Now we can calculate payoff $\omega$ of bet $[r,d]$. Let $Z$ be the number of $d$'s rolled by players other than $A$ and $B$, which follows the binomial distribution. we have:
+
+_Suppose player A's rollout is $[s,d]$, player B's rollout has $X$ $d$'s, $y_0$ and $Z$ are defined as above, then player A's payoff $\omega$ by raising bet to $[r,d]$ is_ 
+
+$$\omega([r,d])=-\sum_{x\leq r-y_0}\mathbb{P}_X(X=x)\mathbb{P}_Z(Z<r-s-x)$$
+or
+$$\omega([r,d]) =-\mathbb{E}\_X I\_{\\{X\leq r-y_0\\}} F\_Z(r-s-1-X)$$
+where $I$ is the indicator variable.
+
+## some theoretical thoughts on $\lambda$ : 
+The general calculation is feasible yet tedious due to its finite nature. We'll instead use the standard **univariate**  normal distribution. 
+
+Suppose we have a 
