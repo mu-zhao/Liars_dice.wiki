@@ -71,4 +71,4 @@ That is,
 $$ \int_{-\infty}^s F\_Z(y_0-x)dF\_X(x)+F\_Y(y_0)=1$$
 where $X\sim N(0,1)$. 
 
-Now in the case $s=0, \sigma^2 = 3$, we can solve $y=0.28$.
+Now in the case $s=0, \sigma^2 = 3$, we can solve $y_0=0.5775$, $\lambda=0.2818$.
