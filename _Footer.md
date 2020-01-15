@@ -1,1 +1,1 @@
-Liar's Dice 
+To read math equations, you can use _MathJax Plugin for Github_ https://chrome.google.com/webstore/detail/mathjax-plugin-for-github/ioemnmodlmafdkllaclgeombjnmnbima
