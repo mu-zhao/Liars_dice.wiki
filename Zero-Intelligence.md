@@ -35,25 +35,40 @@ So we conclude that **player B will call liar iff**  $$ x\leq r- y_0.$$
 #### **Remark:** $y_0$ can be computed since $Y$ is discrete. In the case where Y has continuous density function, 
 $y_0=F_Y^{-1}(1-\lambda)$
 
-### Payoff:
+### "Payoff":
 Now we can calculate payoff $\omega$ of bet $[r,d]$. Let $Z$ be the number of $d$'s rolled by players other than $A$ and $B$, which follows the binomial distribution. we have:
 
 _Suppose player A's rollout is $[s,d]$, player B's rollout has $X$ $d$'s, $y_0$ and $Z$ are defined as above, then player A's payoff $\omega$ by raising bet to $[r,d]$ is_ 
 
 $$\omega([r,d])=-\sum_{x\leq r-y_0}\mathbb{P}_X(X=x)\mathbb{P}_Z(Z<r-s-x)$$
-or
+or 
 $$\omega([r,d]) =-\mathbb{E}\_X I\_{\\{X\leq r-y_0\\}} F\_Z(r-s-1-X)$$
-where $I$ is the indicator variable.
+noticing $Z$ is discrete, where $I$ is the indicator variable.
 
 _Proof: It's straight forward and we only explain the first equation. Player A will lose a dice, only when_
 * Player B call liar, i.e, $x\leq r-y_0$
 * Bet $[r,d]$ is bad, that is, $s+x+Z < r$
 
 In this case, the expected payoff is $\mathbb{P}_Z(s+x+Z<r)$, and the total expectation is the weighted sum.
-
+#### Remark, the real payoff is actually less than the payoff here, because as the game continues, there is still chance for player A to lose dice. 
 
 
 ## some theoretical thoughts on $\lambda$ : 
 The general calculation is feasible yet tedious due to its finite nature. We'll instead use the standard **univariate**  normal distribution. 
 
-Suppose we have a 
+Suppose $A$ and $B$'s rollout come from the standard normal distribution, while the sum of rollouts of the other players is $Z\sim N(0, \sigma^2)$, where $\sigma^2$ is the number of other players. Furthermore, suppose the rollout of A and B are $S=s$ and $X$, respectively. And the bet is $r$, then the payoff of A call liar is 
+$$\omega_0=-\mathbb{P}_Y(Y+s\geq r)=-\lambda, $$ where $Y\sim N(0,\sigma^2+1)$.
+Let $y_0=F\_Y^{-1}(1-\lambda)$, we have $$y_0=r-s.$$
+
+On the other hand, if A raises $r$ to $r+\delta$ ($\delta$ is arbitarily small), then the "payoff" is 
+$$\omega(r)=-\mathbb{E}\_X I\_{\\{X\leq r-y_0\\}} F\_Z(r-s-X).$$
+That is,
+$$\omega(r)=-\int_{-\infty}^{r-y_0}F\_Z(r-s-x)dF\_X(x)$$
+
+Now if we set $\omega_0=\omega(r)$, we have
+$$ 1-F\_Y(y_0)=\int_{-\infty}^{r-y_0}F\_Z(r-s-x)dF\_X(x)$$
+That is,
+$$ \int_{-\infty}^s F\_Z(y_0-x)dF\_X(x)+F\_Y(y_0)=1$$
+where $X\sim N(0,1)$. 
+
+Now in the case $s=0, \sigma^2 = 3$, we can solve $y=0.28$.
