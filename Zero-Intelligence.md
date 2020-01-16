@@ -45,16 +45,21 @@ or
 $$\omega([r,d]) =-\mathbb{E}\_X I\_{\\{X\leq r-y_0\\}} F\_Z(r-s-1-X)$$
 noticing $Z$ is discrete, where $I$ is the indicator variable.
 
-_Proof: It's straight forward and we only explain the first equation. Player A will lose a dice, only when_
+_Proof:_ It's straight forward and we only explain the first equation. Player A will lose a dice, only when
 * Player B call liar, i.e, $x\leq r-y_0$
 * Bet $[r,d]$ is bad, that is, $s+x+Z < r$
 
 In this case, the expected payoff is $\mathbb{P}_Z(s+x+Z<r)$, and the total expectation is the weighted sum.
-#### Remark, the real payoff is actually less than the payoff here, because as the game continues, there is still chance for player A to lose dice. 
+#### Remark:
+The real payoff is actually less than the payoff here because as the game continues, there is still more chance for player A to lose dice. 
 
 
-## some theoretical thoughts on $\lambda$ : 
+## Some theoretical thoughts on $\lambda$ : 
 The general calculation is feasible yet tedious due to its finite nature. We'll instead use the standard **univariate**  normal distribution. 
+
+**Notice that the following discussion deviates from the game in two aspects:**
+* We use the normal distribution, as opposed to the binomial distribution
+* We discuss one-dimensional cases, rather than 6-dimensional(corresponds to the six faces of dice)
 
 Suppose $A$ and $B$'s rollout come from the standard normal distribution, while the sum of rollouts of the other players is $Z\sim N(0, \sigma^2)$, where $\sigma^2$ is the number of other players. Furthermore, suppose the rollout of A and B are $S=s$ and $X$, respectively. And the bet is $r$, then the payoff of A call liar is 
 $$\omega_0=-\mathbb{P}_Y(Y+s\geq r)=-\lambda, $$ where $Y\sim N(0,\sigma^2+1)$.
@@ -72,3 +77,30 @@ $$ \int_{-\infty}^s F\_Z(y_0-x)dF\_X(x)+F\_Y(y_0)=1$$
 where $X\sim N(0,1)$. 
 
 Now in the case $s=0, \sigma^2 = 3$, we can solve $y_0=0.5775$, $\lambda=0.2818$.
+
+## Robustness (Stability):
+The robustness of AI **Zero Intelligence** can somewhat be expected since the strategy takes nothing but initial information into consideration. Other players' moves have no impact on its response. Once the dice are cast, the responses of this AI is completely determined(Different versions of this AI may contain a certain level of randomness).
+### A bit discussion on metrics on robustness:
+We need a metric to measure the robustness. Since we don't really know what our strategy is up against, and it's usually the good strategies survive till the end, we would use the worst-case scenario payoff as a metric for robustness as opposed to the expectation and variance.   
+
+### Worst-case scenario:
+It's generally hard, if not impossible, to figure out what exactly the worst-case scenario is. However, we can give a lower bound for the worst case. In this case, suppose that player A is up against other $k$ players. These $k$ players know exactly what $A$'s strategy is, and they may or may not be able to communicate with each other their own rollouts precisely. But let's say they collude with each other and know exactly each other's rollout. More importantly, their common objective is to minimize player A's payoff. In this case, these $k$ players play as one player with more dice. 
+
+Is this scenario the worst for player A? Will the action of collusion in some ways helped player A in a mysterious way? That is to say, will the action of collusion, whether it's known to player A or not, impact player A's response in such a way that it actually helps A objectively? The answer is **NO** because player A's response is **determined** at _the beginning of the game_, no additional information later into the game will be taken into account. Furthermore, the information considered by this AI is the total number of dice out there, no reference to the number of players whatsoever.
+
+### Model the game:
+Now we can try to get a sense of the AI's worst performance. 
+First of all, let's concisely describe the game between the two players. Player A's(AI ZI) rollout will be $X$ from the standard normal distribution, player B's rollout $Y$ is drawn from the normal distribution $N(0,k)$. Each time B will pass a number $z$ to A, A can call liar( if it exceeds the level $\lambda$, whose exact value is **known** to B), or A will maintain it( In fact A adds an infinitesimal increment to the bet), then B will call liar or increase the bet and start the process again. Formally,
+
+**Suppose player A,B's rollouts are $X, Y$, respectively, where $X\sim N(0,1), Y\sim N(0,\sigma^2), \sigma^2=k$. Number $z$ increase from $-\infty$ to $+\infty$. A and B can call "liar" at any time. If the number $z$ at that moment is less than the sum of $X$ and $Y$, the caller gains a point. Moreover, we know player A will call "liar" when
+ $$\frac{z-X}{\sigma} = \lambda.$$ what's player A's minimal expected payoff?**
+
+
+
+
+
+
+
+
+
+
