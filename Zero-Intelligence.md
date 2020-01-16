@@ -77,7 +77,9 @@ $$ \int_{-\infty}^s F\_Z(y_0-x)dF\_X(x)+F\_Y(y_0)=1$$
 where $X\sim N(0,1)$. 
 
 Now in the case $s=0, \sigma^2 = 3$, we can solve $y_0=0.5775$, $\lambda=0.2818$.
-
+####Remark:
+This result is surprisingly good. In practice, we found this value almost optimal.
+ 
 ## Robustness (Stability):
 The robustness of AI **Zero Intelligence** can somewhat be expected since the strategy takes nothing but initial information into consideration. Other players' moves have no impact on its response. Once the dice are cast, the responses of this AI is completely determined(Different versions of this AI may contain a certain level of randomness).
 ### A bit discussion on metrics on robustness:
