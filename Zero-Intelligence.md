@@ -133,9 +133,28 @@ Player B will win in the following two cases:
 These conditions are equivalent to the sets:
 1. $\Omega_1=\\{(x,y)|\quad y<\lambda\sigma, 2x+\lambda\sigma<y\\}$
 2. $\Omega_2=\\{(x,y)|\quad y<\lambda\sigma, 2x+\lambda\sigma>y,2x+y\geq \lambda\sigma\\}$
-![Fig for the regions](https://github.com/mu-zhao/Liars_dice/blob/master/fig%20for%20stability.pdf)
 
+![Fig for the regions](https://github.com/mu-zhao/Liars_dice/blob/master/fig%20for%20stability.jpg)
 
+And the expected payoff for player A is:
+$$\omega_A(\lambda)=\int_{\Omega}f(x,y)dxdy=2\int_0^\infty f_X(x)\int_{\lambda\sigma-2x}^{\lambda\sigma}f_Y(y)dydx$$
+where $\Omega=\Omega\_1\cup\Omega_2, f(x,y)=f_X(x)f_Y(y)$.
+
+#### Remark:
+* $\Omega_1$ and $\Omega_2$ are symmetric, which implies that the expected payoffs are equal.
+
+### Further thoughts on $\lambda$:
+
+Noticing that $\omega_A(\lambda)$ is a lower bound for the expected payoff of this strategy, we can tweak $\lambda$ to get better lower bound.
+First, by differentiating $\omega_A(\lambda)$, we have
+$$0=\frac{d\omega_A(\lambda)}{d\lambda}=2\int_0^\infty f_X(x)[f_Y(\lambda\sigma)\sigma-f_Y(\lambda\sigma-2x)\sigma]dx.$$
+That is,
+$$ 2\int_0^\infty f_X(x)f_Y(\lambda\sigma)\sigma dx=2\int_0^\infty f_X(x)f_Y(\lambda\sigma-2x)\sigma dx.$$
+which is,
+$$ \frac{1}{\sqrt{2\pi}}e^{-\frac{\lambda^2}{2}}=\frac{1}{\pi}\int_0^\infty \exp(-\frac{x^2}{2}-\frac{(\lambda\sigma-2x)^2}{2\sigma^2}).$$
+And we have
+$$erf(\frac{-2\lambda}{\sigma^2+4})+1=\sqrt{1+\frac{4}{\sigma^2}}\exp(-\frac{2\lambda^2}{\sigma^2+4}).$$
+ 
 
 
 
