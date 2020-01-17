@@ -133,8 +133,8 @@ Player B will win in the following two cases:
 These conditions are equivalent to the sets:
 1. $\Omega_1=\\{(x,y)|\quad y<\lambda\sigma, 2x+\lambda\sigma<y\\}$
 2. $\Omega_2=\\{(x,y)|\quad y<\lambda\sigma, 2x+\lambda\sigma>y,2x+y\geq \lambda\sigma\\}$
+![Fig for the regions](https://github.com/mu-zhao/Liars_dice/blob/master/fig%20for%20stability.pdf)
 
-![1](images/1.jpg)
 
 
 
