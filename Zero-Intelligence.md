@@ -155,7 +155,9 @@ $$ \frac{1}{\sqrt{2\pi}}e^{-\frac{\lambda^2}{2}}=\frac{1}{\pi}\int_0^\infty \exp
 And we have
 $$erf(\frac{-2\lambda}{\sigma^2+4})+1=\sqrt{1+\frac{4}{\sigma^2}}\exp(-\frac{2\lambda^2}{\sigma^2+4}).$$
  
+### Remark:
 
+The optimal $\lambda$ here is different from the $\lambda$ above because the previous optimal $\lambda$ is obtained on the premise that _the opponent(s)'strategies are the same_ while here the _opponent doesn't play the same strategy_. In fact, the opponents here are more adversarial.
 
 
 
