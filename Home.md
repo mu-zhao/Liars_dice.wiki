@@ -13,10 +13,10 @@
 * "1" is wild, means it will be counted as any denomination.
 ***
 
-### order of bets:
-We use a pair of integers to represent bets. For example, (3,5) stands for the bet "three fives". We say (a,b)>(c,d) if
+### Order of bets:
+We use a pair of integers to represent bets. For example, $[3,5]$ stands for the bet "three fives". We say $[a,b]>[c,d]$ if
 
  `a (2*a if b==1) > c (2*c if d==1) or a (2*a if b==1) == c (2*c if d==1) & b>d `
 
 For instance,
-(3,1)>(5,6)  (4,5)>(4,3)  (6,2)>(3,1)
+$[3,1]>[5,6],  [4,5]>[4,3],  [6,2]>[3,1]$
