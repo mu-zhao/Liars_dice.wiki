@@ -77,7 +77,7 @@ $$ \int_{-\infty}^s F\_Z(y_0-x)dF\_X(x)+F\_Y(y_0)=1$$
 where $X\sim N(0,1)$. 
 
 Now in the case $s=0, \sigma^2 = 3$, we can solve $y_0=0.5775$, $\lambda=0.2818$.
-####Remark:
+#### Remark:
 This result is surprisingly good. In practice, we found this value almost optimal.
  
 ## Robustness (Stability):
@@ -97,6 +97,39 @@ First of all, let's concisely describe the game between the two players. Player 
 **Suppose player A,B's rollouts are $X, Y$, respectively, where $X\sim N(0,1), Y\sim N(0,\sigma^2), \sigma^2=k$. Number $z$ increase from $-\infty$ to $+\infty$. A and B can call "liar" at any time. If the number $z$ at that moment is less than the sum of $X$ and $Y$, the caller gains a point. Moreover, we know player A will call "liar" when
  $$\frac{z-X}{\sigma} = \lambda.$$ what's player A's minimal expected payoff?**
 
+First of all, let's figure out what player B would do. Suppose the rollout is $Y=y$, then depending on whether $y>\lambda\sigma$, player B has different strategies.
+* $y>\lambda\sigma$:
+
+In general, $Y$ being large means a strong hand. Therefore, less incentive to call "liar" early. As a matter of fact, when $Y>\lambda\sigma$, player B will never call "liar".And this strategy will guarantee a win. Indeed, when player A call "liar", we have $z= x+\lambda\sigma<x+y$. Therefore, player A loses. 
+* $y< \lambda\sigma$:
+
+Let's imagine a scenario when $z\ll 0$, player B is obviously not going to call "liar" immediately, instead, player B will wait, because the longer player B waits, the better chance player has. However, this kind of patience has its downside, which is the risk of player A call liar first. Now when player A call "liar", player A **wins**, due to the fact that $z=x+\lambda\sigma> x+y$. Therefore, we notice that there's a trade-off between the advantage we gain from waiting and the risk of player A makes the first move. More precisely, at the moment $Z=K$, the payoff of player B setting up the mind to make a move at $Z=z$ is:
+$$\omega(z)=\frac{\mathbb{P}_X(z-\lambda\sigma<X<z-y)}{\mathbb{P}_X(X>K-\lambda\sigma)}, z\geq K$$
+The above formula comes from the following fact:
+* at time $z=K$, player A hasn't made a move yet, so $x+\lambda\sigma>K$
+* The payoff of win is 1 and that of loss is 0. Player B can win iff:
+   1. $x+\lambda\sigma >z$
+   2. $x+y<z$
+Therefore, the expected payoff is:
+$$\omega(z)=\mathbb{E}_X(I\_{\\{z-\lambda\sigma<X<z-y\\}}| X>K-\lambda\sigma)=\frac{\mathbb{P}_X(z-\lambda\sigma<X<z-y)}{\mathbb{P}_X(X>K-\lambda\sigma)}, z\geq K$$ 
+
+And we immediately notice that to maximize $\omega(z)$, we shall take
+* $z=\frac{y+\lambda\sigma}{2},$ when $K\leq \frac{y+\lambda\sigma}{2}$
+* $z=K, $ when $ K> \frac{y+\lambda\sigma}{2}$
+That is, if $z\leq \frac{y+\lambda\sigma}{2}$, we shall wait till $z=\frac{y+\lambda\sigma}{2}$. If $z>\frac{y+\lambda\sigma}{2}$ for whatever reason, player B shall make a move immediately. In conclusion, player B shall call liar at $z=\frac{y+\lambda\sigma}{2}$.
+
+**To summarize, player A makes a move at $z=x+\lambda\sigma$ while player B does it at $z=\frac{y+\lambda\sigma}{2}$**
+
+Now we are ready to compute the expected payoff of player B. 
+
+Player B will win in the following two cases:
+1. $y<\lambda\sigma$ and player A call "liar" first, that is, $x+\lambda\sigma<\frac{y+\lambda\sigma}{2}$
+2. $y<\lambda\sigma$, player B call "liar" first, incrrectly: $x+\lambda\sigma>\frac{y+\lambda\sigma}{2}$ and
+ $x+y\geq z$, where $z=\frac{y+\lambda\sigma}{2}$
+
+These conditions are equivalent to the sets:
+1. $\\{(x,y)|\quad y<\lambda\sigma, 2x+\lambda\sigma<y\\}$
+2. $\\{(x,y)|\quad y<\lambda\sigma, 2x+\lambda\sigma>y,2x+y\geq \lambda\sigma\\}$
 
 
 
