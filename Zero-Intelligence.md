@@ -131,10 +131,10 @@ Player B will win in the following two cases:
  $x+y\geq z$, where $z=\frac{y+\lambda\sigma}{2}$
 
 These conditions are equivalent to the sets:
-1. $\\{(x,y)|\quad y<\lambda\sigma, 2x+\lambda\sigma<y\\}$
-2. $\\{(x,y)|\quad y<\lambda\sigma, 2x+\lambda\sigma>y,2x+y\geq \lambda\sigma\\}$
+1. $\Omega_1=\\{(x,y)|\quad y<\lambda\sigma, 2x+\lambda\sigma<y\\}$
+2. $\Omega_2=\\{(x,y)|\quad y<\lambda\sigma, 2x+\lambda\sigma>y,2x+y\geq \lambda\sigma\\}$
 
-
+![1](images/1.jpg)
 
 
 
