@@ -18,10 +18,11 @@ my_expectation=[0,1,4,0,0,0]+[6,12,12,12,12,12]=[6,13,16,12,12,12]
 and z_score = (16+0.5-16)/s2, here 0.5 is the error adjustment.
 
 ## Calculate "Payoff":
-Now suppose the previous bet does not exceed the call level, then we need to raise the bet, for which we have to calculate the payoff of each legit bet. So what is the model that describes the payoff? First, we need to know $P$, the probability of a bet to be **BAD**  and we need a model to describe the behavior of next player.
+Now suppose the previous bet does not exceed the call level, then we need to raise the bet, for which we have to calculate the payoff of each legit bet. So what is the model that describes the payoff? First, we need to know $p$, the probability of a bet to be **BAD**  and we need a model to describe the behavior of the next player. Here the **payoff is defined as the expected number of dice to _gain_** or the **_negative_ of the expected number of dice to _lose_**.
 
 ### calculate $p$:
-$p$ is fairly easy to calculate, we can just use the z-score. We find the z-score of the bet, say [17,3], then p is the cdf of normal distribution. We can get a more accurate result by using the binomial distribution. In general, suppose we have the bet $[r,d]$ while our rollout is $[s,d]$(here it means the part that matters). Then $$ p=\mathbb{P}_X(X+s<r)$$ or equivalently, $$p=\mathbb{P}_X(X<r-s)=F_X(r -s-1)$$
+$p$ is fairly easy to calculate, we can just use the z-score. We find the z-score of the bet, say [17,3], then p is the cdf of normal distribution. We can get a more accurate result by using the binomial distribution. In general, suppose we have the bet $[r,d]$ while our rollout is $[s,d]$(here it means the part that matters). Then $$ p=\mathbb{P}_X(X+s<r)$$ or equivalently, $$p=\mathbb{P}_X(X<r-s)=F_X(r -s-1),$$
+since $X$ takes values in integers.
 
 ### Parsimonious model of the next player's behavior:
 To understand the behavior of the next player B, we need to make assumptions of B. Here we'll make a simple assumption (or "hold the belief " -- in game theory jargon) that the next player B will call if the bet exceeds a certain level $\lambda$. 
