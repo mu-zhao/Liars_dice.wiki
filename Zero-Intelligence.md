@@ -5,7 +5,7 @@ AI Zero Intelligence(ZI) is based on statistical assumptions and z-score. This A
 **_If the math format doesn't render properly, you might consider using [MathJax Plugin for Github](https://chrome.google.com/webstore/detail/mathjax-plugin-for-github/ioemnmodlmafdkllaclgeombjnmnbima)_** 
 ***
 ## General Idea:
-The result of the player's own dice is known while those of others follow the binomial distribution, which can be approximated by the normal distribution. So the idea would be calculating the z-score of a bet: if the z-score exceeds a predetermined level, it calls "liar"; otherwise, it raises the bet.
+The result of the player's own dice is known while those of others follow the binomial distribution, which can be approximated by the normal distribution. So the idea would be calculating the z-score of a bet: if the z-score exceeds a predetermined level $\lambda$, it calls "liar"; otherwise, it raises the bet.
 
 ## Calculate z-score:
 we'll show the calculation through an example. 
@@ -35,8 +35,9 @@ Let $y_0 :=\min \\{ y|\mathbb{P}_Y(Y\geq y)<\lambda \\} $, the above inequality 
 $$ r-x \geq y_0.$$
 So we conclude that **player B will call liar iff**  $$ x\leq r- y_0.$$ 
 
-#### **Remark:** $y_0$ can be computed since $Y$ is discrete. In the case where Y has continuous density function, 
-$y_0=F_Y^{-1}(1-\lambda)$
+#### Remark:
+$y_0$ can be computed since $Y$ is discrete. In the case where Y has continuous density function, 
+$y_0=F_Y^{-1}(1-\lambda)$.
 
 ### "Payoff":
 Now we can calculate payoff $\omega$ of bet $[r,d]$. Let $Z$ be the number of $d$'s rolled by players other than $A$ and $B$, which follows the binomial distribution. we have:
@@ -106,19 +107,23 @@ First of all, let's figure out what player B would do. Suppose the rollout is $Y
 In general, $Y$ being large means a strong hand. Therefore, less incentive to call "liar" early. As a matter of fact, when $Y>\lambda\sigma$, player B will never call "liar".And this strategy will guarantee a win. Indeed, when player A call "liar", we have $z= x+\lambda\sigma<x+y$. Therefore, player A loses. 
 * $y< \lambda\sigma$:
 
-Let's imagine a scenario when $z\ll 0$, player B is obviously not going to call "liar" immediately, instead, player B will wait, because the longer player B waits, the better chance player has. However, this kind of patience has its downside, which is the risk of player A call liar first. Now when player A call "liar", player A **wins**, due to the fact that $z=x+\lambda\sigma> x+y$. Therefore, we notice that there's a trade-off between the advantage we gain from waiting and the risk of player A makes the first move. More precisely, at the moment $Z=K$, the payoff of player B setting up the mind to make a move at $Z=z$ is:
-$$\omega(z)=\frac{\mathbb{P}_X(z-\lambda\sigma<X<z-y)}{\mathbb{P}_X(X>K-\lambda\sigma)}, z\geq K$$
+Let's imagine a scenario when $z\ll 0$, player B is obviously not going to call "liar" immediately, instead, player B will wait, because the longer player B waits, the better chance player has. However, this kind of patience has its downside, which is the risk of player A call liar first. Now when player A call "liar", player A **wins**, due to the fact that $z=x+\lambda\sigma> x+y$. Therefore, we notice that there's a trade-off between the advantage we gain from waiting and the risk of player A makes the first move. 
+
+More precisely, at the moment $Z=K$, the payoff of player B setting up the mind to make a move at $Z=z$ is:
+$$\omega_B(z)=\frac{\mathbb{P}_X(z-\lambda\sigma<X<z-y)}{\mathbb{P}_X(X>K-\lambda\sigma)}, z\geq K$$
 The above formula comes from the following fact:
 * at time $z=K$, player A hasn't made a move yet, so $x+\lambda\sigma>K$
 * The payoff of win is 1 and that of loss is 0. Player B can win iff:
    1. $x+\lambda\sigma >z$
    2. $x+y<z$
-Therefore, the expected payoff is:
-$$\omega(z)=\mathbb{E}_X(I\_{\\{z-\lambda\sigma<X<z-y\\}}| X>K-\lambda\sigma)=\frac{\mathbb{P}_X(z-\lambda\sigma<X<z-y)}{\mathbb{P}_X(X>K-\lambda\sigma)}, z\geq K$$ 
 
-And we immediately notice that to maximize $\omega(z)$, we shall take
+Therefore, the expected payoff is:
+$$\omega_B(z)=\mathbb{E}_X(I\_{\\{z-\lambda\sigma<X<z-y\\}}| X>K-\lambda\sigma)=\frac{\mathbb{P}_X(z-\lambda\sigma<X<z-y)}{\mathbb{P}_X(X>K-\lambda\sigma)}, z\geq K$$ 
+
+And we immediately notice that to maximize $\omega_B(z)$, we shall take
 * $z=\frac{y+\lambda\sigma}{2},$ when $K\leq \frac{y+\lambda\sigma}{2}$
 * $z=K, $ when $ K> \frac{y+\lambda\sigma}{2}$
+
 That is, if $z\leq \frac{y+\lambda\sigma}{2}$, we shall wait till $z=\frac{y+\lambda\sigma}{2}$. If $z>\frac{y+\lambda\sigma}{2}$ for whatever reason, player B shall make a move immediately. In conclusion, player B shall call liar at $z=\frac{y+\lambda\sigma}{2}$.
 
 **To summarize, player A makes a move at $z=x+\lambda\sigma$ while player B does it at $z=\frac{y+\lambda\sigma}{2}$**
