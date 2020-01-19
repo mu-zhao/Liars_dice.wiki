@@ -2,6 +2,8 @@
 
 Epsilon Intelligence(EI) is based on _Bayesian inference_ and _probabilistic model_. The key part of EI different from ZI is **Bayesian Inference**. 
 
+**_If the math format doesn't render properly, you might consider using [MathJax Plugin for Github](https://chrome.google.com/webstore/detail/mathjax-plugin-for-github/ioemnmodlmafdkllaclgeombjnmnbima)_** 
+
 ***
 ## General Idea:
 
@@ -21,15 +23,17 @@ How do we model players' response criteria then? One way is to model the respons
 ** Suppose the set of all possible rollouts is $\Re$ and $R \in \Re$, and the bet is $B$. For bet $\hat{B}>B$, if the perceived z-score by this player has exceeded $\lambda$, then $T(R,\hat{B})=0$, otherwise, we have:
 $$ T(R,\hat{B})=\frac{\phi(\omega(\hat{B}))}{\sum\limits_{B'>B}^{}\phi(\omega(B'))},$$
 where $T$ is the transitional probability, and $\phi>0$ is a utility function. And the Bayesian Inference formula, given that player's response is $\hat{B}$, is:
-$$ \mathbb{P}(R)=\frac{p_R\cdot T(R,\hat{B})}{\sum\limits_{ R'\in \Re} p_{R'} \cdot T(R',\hat{B})},$$
-where $p_R,p_{R'}$ is the prior probability.
+$$ p(R|\hat{B})=\frac{p_R\cdot T(R,\hat{B})}{\sum\limits_{ R'\in \Re} p_{R'} \cdot T(R',\hat{B})},$$
+where $p_R$ is the prior probability and $p(R|\hat{B})$ is posterior probability.
 
 ### Naive Bayes and Strong independence:
 If a player makes two different bets $B_1$ and $B_2$, we can infer whether this player has a strong hand on certain denominations. Therefore, a player might want to conceal this information by intentionally makes bet based not just on the current bet but also on previous bets or even fake it. We make the assumption here that the bets made by players are solely dependent on the current state, i.e, independent of the previous bets. Then we have:
 $$T(R,B_1,B_2)=T(R,B_1)\cdot T(R,B_2|B_1)=T(R,B_1)\cdot T(R,B_2)$$  
 This formula allows us to make Bayesian inference based on the previous one:
-$$\mathbb{p}(R)=$$
-
+$$p(R|B_1,B_2)=\frac{p_R\cdot T(R,B_1,B_2)}{\sum\limits_{R'\in\Re}p_R\cdot T(R',B_1,B_2)}=\frac{p_R\cdot T(R,B_1)\cdot T(R,B_2)}{\sum\limits_{R'\in\Re}p_R\cdot T(R',B_1)\cdot T(R',B_2)}=\frac{p(R'|B_1)\cdot T(R,B_2)}{\sum\limits_{R'\in\Re}p(R|B_1)\cdot T(R',B_2)}.$$
+The last equality holds becasue we can divide both numerator and denominator by $\sum\limits_{R\in\Re}p_R\cdot T(R,B_1).$
+#### Remark:
+With the above formula, we can just update player's belief on the other players' distribution each step. 
 
 
 
