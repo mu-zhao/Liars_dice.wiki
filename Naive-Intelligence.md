@@ -8,7 +8,7 @@ Naive Intelligence(NI) is based on _Bayesian inference_ and _Monte Carlo simulat
 
 ## General Idea:
 
-**NI** will observe the bets of other players and form the inference of the distribution of others' dice results. Then instead of making decisions based on the $z$-score, it runs simulations based on the perceived distribution. And the simulation results will give us a more accurate estimation of the payoff of different options. And the AI will make the option that maximizes the expected payoff.
+**NI** will observe the bets of other players and form the inference of the distribution of others' dice results. Then instead of making decisions based on the $z$-score, it runs simulations based on the perceived distribution. That is, we generate the rollout results of each player(except ourselves because it is known), starting from the current step, simulate each players' choice based on their dice results. As always, we have to make assumptions about the principles on which other players respond. And the simulation results will give us a more accurate estimation of the payoff of different options. And the AI will make the option that maximizes the expected payoff.
 
 ### Payoff & reward function:
 First of all, let's talk about the payoff & "payoff". The payoff function or the ideal reward function should be the winning probability under certain configurations. However, it is not feasible since we don't know the probability.
@@ -30,7 +30,8 @@ Where $erf(a)=\alpha$.
 That is,
 $$N\geq \frac{10000\cdot a^2(1-p)}{\beta^2p}$$
 
-
+### Discounting 
+Since the simulations are based on the inferred data, the deep a single simulation goes, the less confident we are about the result, and therefore we use a discounting factor to account for this loss of confidence. In practice, compared with NI without discounting, we found NI discounting behaves much more like a human player and in general slightly better.   
 
 
 
