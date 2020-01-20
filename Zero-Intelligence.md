@@ -160,9 +160,29 @@ $$ \frac{1}{\sqrt{2\pi}}e^{-\frac{\lambda^2}{2}}=\frac{1}{\pi}\int_0^\infty \exp
 And we have
 $$erf(\frac{-2\lambda}{\sigma^2+4})+1=\sqrt{1+\frac{4}{\sigma^2}}\exp(-\frac{2\lambda^2}{\sigma^2+4}).$$
  
-### Remark:
+#### Remark:
 
 The optimal $\lambda$ here is different from the $\lambda$ above because the previous optimal $\lambda$ is obtained on the premise that _the opponent(s)'strategies are the same_ while here the _opponent doesn't play the same strategy_. In fact, the opponents here are more adversarial.
+
+### Randomize strategy:
+
+If somehow our strategy is known to others, as shown above, then this could have devastating consequences on the performance. One way to reduce the loss is to **randomize** the strategy. Suppose we adopt the same strategy, except that the call level  $\lambda$ becomes a random variable $\Lambda$, with density function $\psi$. Then for any $Y=y$, we have to figure out player B's best response first. Suppose player B will call "liar" at $Z=K$, then if $K=+\infty$,
+we have $$\omega_B(+\infty)=\mathbb{P}\_\Lambda(x+y>x+\Lambda\sigma)=\mathbb{P}\_\Lambda(\Lambda<\frac{y}{\sigma})=F_\Lambda(\frac{y}{\sigma}).$$
+Otherwise, $K<\infty$, and the expected payoff comes from two cases:
+* player A call "liar" first, _unsuccessfully_:
+ $$\Omega_1=\\{(x,\lambda) | x+\lambda\sigma<K, x+y>x+\lambda\sigma\\}.$$
+* player B call "liar" first, _sucessfully_:
+ $$\Omega_2=\\{(x,\lambda)  | K<x+\lambda\sigma, x+y< K\\}.$$
+we have the expected payoff $\omega_B$:
+$$\omega_B(K)=\int_{-\infty}^{\frac{y}{\sigma}}\int_{-\infty}^{K-\lambda\sigma} \psi(\lambda)f_X(x)dxd\lambda+
+\int_{-\infty}^{K-y}\int_\frac{K-\lambda}{\sigma}^{+\infty}\psi(\lambda)f_X(x)d\lambda dx.$$
+
+Therefore we have,
+$$\frac{d\omega_B(K)}{dK}=\int_{-\infty}^\frac{y}{\sigma}\psi(\lambda)f_X(K-\lambda\sigma)d\lambda+
+f_X(K-y)\int_\frac{y}{\sigma}^\infty\psi(\lambda)d\lambda-\frac{1}{\sigma}\int_{-\infty}^{K-y}f_X(x)\psi(\frac{K-x}{\sigma})dx.$$
+Set $$\frac{d\omega_B(K)}{dK}=0, $$ 
+we can solve the equation for $K$, if possible, then compare $\omega(K)$ with $\omega(+\infty)$ to decide player B's best response when $Y=y$.
+
 
 
 
