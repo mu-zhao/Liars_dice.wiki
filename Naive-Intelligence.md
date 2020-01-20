@@ -24,7 +24,12 @@ $$\omega_i(n_1,n_2,\cdots,n_k)=\frac{\phi(n_i)}{\sum_{j=1}^k\phi(n_j)}.$$
 Where $\phi$ is the relative power function. For instance, if $\phi(x)=x$, then this function basically gives rise to the same reward function as the greedy algorithm did: it does not care which opponent will lose a die. In contrast, if we choose $\phi(x)=x^2$, then this function will reward targeting the stronger opponents: it would strongly prefer the players with more dice to lose. This behavior actually makes perfect sense. If we have the opportunity, we'd rather weaken our strongest opponent than a weaker one, as the game favors the players with more dice.
 
 ### Monte Carlo Simulation:
-We run simulations based on the inferred distribution. Then we need to know the error of the estimation. Suppose we run the simulation $N$ times and  
+We run simulations based on the inferred distribution. Then we need to know the error of the estimation. Suppose we run the simulation $N$ times and we would like to have the relative error not exceeding $\beta\\%$ at certain confidence level $\alpha$. Then we have:
+$$a\cdot\frac{\sqrt{Np(1-p)}}{N}\leq  \frac{p\beta}{100}$$
+Where $erf(a)=\alpha$.
+That is,
+$$N\geq \frac{10000\cdot a^2(1-p)}{\beta^2p}$$
+
 
 
 
