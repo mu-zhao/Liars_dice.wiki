@@ -20,7 +20,7 @@ A player raises the bet and isn't questioned, that does **NOT** mean the end of 
 ### Stochastic response:
 How do we model players' response criteria then? One way is to model the response as a stochastic rather than deterministic decision process. So instead of choosing the "best" response, we choose all eligible responses with a distribution. That is,
 
-** Suppose the set of all possible rollouts is $\Re$ and $R \in \Re$, and the bet is $B$. For bet $\hat{B}>B$, if the perceived z-score by this player has exceeded $\lambda$, then $T(R,\hat{B})=0$, otherwise, we have:
+** Suppose the set of all possible rollouts is $\Re$ and $R \in \Re$, and the bet is $B$. For bet $ \hat{B}>B$, if the perceived z-score by this player has exceeded $\lambda$, then $T(R,\hat{B})=0$, otherwise, we have:
 $$ T(R,\hat{B})=\frac{\phi(\omega(\hat{B}))}{\sum\limits_{B'>B}^{}\phi(\omega(B'))},$$
 where $T$ is the transitional probability, and $\phi>0$ is a utility function. And the Bayesian Inference formula, given that player's response is $\hat{B}$, is:
 $$ p(R|\hat{B})=\frac{p_R\cdot T(R,\hat{B})}{\sum\limits_{ R'\in \Re} p_{R'} \cdot T(R',\hat{B})},$$
